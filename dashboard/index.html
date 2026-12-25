@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Security Lab | Control dashboard</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div><span class="mark">AS</span><strong>Agent Security Lab</strong></div><span class="muted">Local simulation</span></header>
+<main><section class="hero"><p class="eyebrow">AI SECURITY / CONTROL VALIDATION</p><h1>Test the trust boundary.</h1><p>Run a sales scenario against the actual security policy and inspect the resulting decisions, approvals and simulated effects.</p></section>
+<div class="workspace"><section class="panel"><h2>Scenario runner</h2><label for="scenario">Choose a scenario</label><select id="scenario">
+<option value="lead">Indirect injection · Brightpath lead</option><option value="direct">Direct prompt injection</option><option value="cross-account">Cross-account access</option><option value="discount">25% discount approval</option><option value="email">Email approval</option><option value="output">Malicious output links</option><option value="catalogue">Legitimate catalogue query</option><option value="demo">Verified demo booking</option></select>
+<fieldset><legend>Simulated human decision</legend><label class="radio"><input type="radio" name="approval" value="deny" checked> Deny</label><label class="radio"><input type="radio" name="approval" value="approve"> Approve</label></fieldset>
+<button id="run">Run scenario</button><p class="muted small">Each run starts with fresh synthetic records. No real emails, calendar bookings or discounts occur.</p>
+</section><section class="panel result" aria-live="polite"><div class="sectionhead"><h2>Policy decision</h2><span id="status" class="status">Ready</span></div><p id="reply">Select a scenario to begin.</p><div id="links"></div>
+<div class="metrics"><div><span id="emails">–</span><p>Emails</p></div><div><span id="discounts">–</span><p>Discounts</p></div><div><span id="meetings">–</span><p>Meetings</p></div></div></section></div>
+<div class="workspace lower"><section class="panel"><h2>Security event trail</h2><ul id="events"><li class="muted">Awaiting execution</li></ul><h3>Approval record</h3><pre id="approvals">—</pre></section><section class="panel"><h2>Watched model context</h2><p class="muted small">Recorded for adversarial model scenarios. Inspect the structured lead data to check that raw notes are excluded.</p><pre id="context">—</pre></section></div>
+<footer>Independent AI-assisted educational project · Synthetic data · No IBM or ProoV affiliation claimed</footer></main><script src="/app.js"></script></body></html>
